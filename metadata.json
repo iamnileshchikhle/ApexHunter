@@ -1,0 +1,10 @@
+{
+  "name": "TalentPilot — Voice Job Agent & Mobile Architecture",
+  "description": "Private voice-enabled job search, dynamic CTC pricing, Playwright portal automation, and daily email reporting agent with React Native Expo mobile companion and Python FastAPI/LangGraph backend blueprint.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

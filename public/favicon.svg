@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07110B"/>
+      <stop offset="55%" stop-color="#040806"/>
+      <stop offset="100%" stop-color="#06120B"/>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="12" y1="12" x2="244" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F56B" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#00F56B" stop-opacity="0.12"/>
+      <stop offset="68%" stop-color="#00F56B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#00F56B" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="wingLeft" x1="48" y1="140" x2="128" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F26A" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#059652" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="wingRight" x1="128" y1="112" x2="208" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#067D47" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#00E063" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="spineGrad" x1="128" y1="64" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#34FF8D"/>
+      <stop offset="100%" stop-color="#00B853" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF73" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#00F068" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00F068" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF73" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00C853" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Obsidian Squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bgGrad)" stroke="url(#borderGlow)" stroke-width="2.5"/>
+
+  <!-- Subtle Radar Reticle -->
+  <circle cx="128" cy="128" r="88" stroke="#00F068" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="128" cy="128" r="64" stroke="#00F068" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="128" y1="32" x2="128" y2="224" stroke="#00F068" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="32" y1="128" x2="224" y2="128" stroke="#00F068" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Top-Right Target Beacon -->
+  <circle cx="206" cy="50" r="22" fill="url(#beaconGlow)"/>
+  <circle cx="206" cy="50" r="8.5" fill="#00F56B"/>
+  <circle cx="206" cy="50" r="3.8" fill="#FFFFFF"/>
+
+  <!-- Swept Chevron Wing Layer 1 (Top) -->
+  <polygon points="128,74 66,102 78,124 128,100" fill="url(#wingLeft)"/>
+  <polygon points="128,74 190,102 178,124 128,100" fill="url(#wingRight)"/>
+
+  <!-- Swept Chevron Wing Layer 2 (Middle) -->
+  <polygon points="128,96 52,130 66,154 128,124" fill="url(#wingLeft)"/>
+  <polygon points="128,96 204,130 190,154 128,124" fill="url(#wingRight)"/>
+
+  <!-- Swept Chevron Wing Layer 3 (Bottom) -->
+  <polygon points="128,118 40,158 58,184 128,150" fill="url(#wingLeft)"/>
+  <polygon points="128,118 216,158 198,184 128,150" fill="url(#wingRight)"/>
+
+  <!-- Upper Falcon Spearhead -->
+  <polygon points="128,44 106,82 128,96 150,82" fill="#05100A" stroke="#00F56B" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="117" cy="77" r="2.6" fill="#00FF73"/>
+  <circle cx="139" cy="77" r="2.6" fill="#00FF73"/>
+
+  <!-- Central Glowing Energy Spine -->
+  <polygon points="128,62 138,94 128,132 118,94" fill="url(#spineGrad)"/>
+
+  <!-- Lower Twin Shield Lobes -->
+  <path d="M128 182 C110 202 92 192 98 168 L109 144 L128 172 Z" fill="#050E09" stroke="#00F56B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M128 182 C146 202 164 192 158 168 L147 144 L128 172 Z" fill="#050E09" stroke="#00F56B" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Lower Target Core Medallion -->
+  <circle cx="128" cy="166" r="18" fill="url(#coreGlow)"/>
+  <circle cx="128" cy="166" r="14" fill="#040A07" stroke="#00F56B" stroke-width="2"/>
+  <polygon points="128,157 137,166 128,175 119,166" fill="#00F56B"/>
+  <circle cx="128" cy="166" r="2.6" fill="#FFFFFF"/>
+</svg>
