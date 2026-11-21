@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "ApexHunter",
+    "slug": "apexhunter-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "apexhunter",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080B10",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.apexhunter.agent",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "ApexHunter streams voice commands to your private Gemini Live agent.",
+        "UIBackgroundModes": ["audio", "remote-notification"],
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.apexhunter.agent",
+      "adaptiveIcon": {
+        "backgroundColor": "#080B10"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "POST_NOTIFICATIONS",
+        "INTERNET"
+      ],
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "expo-notifications",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow ApexHunter to listen to your spoken job approval commands."
+        }
+      ]
+    ]
+  }
+}

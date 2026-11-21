@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ApexHunter Daily Job Agent Report — {{ report_date }}</title>
+</head>
+<body style="margin:0;padding:24px;background-color:#080B10;color:#E2E8F0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:760px;margin:0 auto;background-color:#0F141D;border:1px solid #1F2937;border-radius:12px;overflow:hidden;">
+    <tr>
+      <td style="padding:24px 28px;border-bottom:1px solid #1F2937;">
+        <div style="font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">
+          <span style="color:#F8FAFC;">APEX</span><span style="color:#00F068;">HUNTER</span>
+          <span style="color:#94A3B8;font-weight:600;font-size:11px;margin-left:8px;">DAILY DIGEST</span>
+        </div>
+        <h1 style="margin:6px 0 4px;font-size:22px;color:#F8FAFC;">Application &amp; Dynamic CTC Summary</h1>
+        <div style="font-size:13px;color:#94A3B8;">{{ report_date }} · {{ total_applied }} Submitted · Avg Target CTC: ₹{{ avg_ctc_lpa }} LPA</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:20px 28px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="border-bottom:1px solid #334155;color:#94A3B8;text-align:left;">
+              <th style="padding:10px 8px;">Company &amp; Position</th>
+              <th style="padding:10px 8px;">Location</th>
+              <th style="padding:10px 8px;">Portal / Method</th>
+              <th style="padding:10px 8px;text-align:right;">Match</th>
+              <th style="padding:10px 8px;text-align:right;">Target CTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in applications %}
+            <tr style="border-bottom:1px solid #1E293B;">
+              <td style="padding:12px 8px;vertical-align:top;">
+                <div style="font-weight:700;color:#F8FAFC;">{{ row.company }}</div>
+                <div style="color:#CBD5E1;margin-top:2px;">{{ row.position }}</div>
+                <div style="color:#94A3B8;font-size:12px;margin-top:4px;">Rationale: {{ row.ctc_rationale }}</div>
+              </td>
+              <td style="padding:12px 8px;vertical-align:top;color:#CBD5E1;">{{ row.location }}</td>
+              <td style="padding:12px 8px;vertical-align:top;color:#CBD5E1;">{{ row.portal }}<br /><span style="color:#94A3B8;font-size:12px;">{{ row.method }}</span></td>
+              <td style="padding:12px 8px;vertical-align:top;text-align:right;font-weight:700;color:#00F068;">{{ row.match_score }}%</td>
+              <td style="padding:12px 8px;vertical-align:top;text-align:right;font-weight:700;color:#22D3EE;">₹{{ row.target_ctc_lpa }} LPA</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:16px 28px;border-top:1px solid #1F2937;font-size:12px;color:#64748B;">
+        Dispatched by your private ApexHunter FastAPI + Playwright server over Gmail API / SMTP.
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

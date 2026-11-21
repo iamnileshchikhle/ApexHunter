@@ -1,0 +1,85 @@
+# ApexHunter Backend Master Configuration
+candidate:
+  name: "Nilesh Chikhle"
+  email: "chikhlenilesh@gmail.com"
+  home_city: "Pune"
+  notice_period_days: 30
+  resume_pdf_path: "./data/resume.pdf"
+  target_roles:
+    - "Senior Full-Stack Engineer"
+    - "Senior Backend Engineer"
+    - "Staff Frontend Engineer"
+  target_regions:
+    - "Mumbai"
+    - "Bengaluru"
+    - "Pune"
+    - "Remote (India)"
+  min_match_score: 75
+
+ctc_rules:
+  currency: "INR_LPA"
+  current_ctc_lpa: 12.5
+  base_expected_lpa: 17.5
+  min_floor_lpa: 16.0
+  max_ceiling_lpa: 28.0
+  relocation_bonus_pct: 8.0
+  jd_upper_band_percentile: 0.78
+  tier_multipliers:
+    faang_global: 1.48
+    tier1_vc_startup: 1.35
+    enterprise_mnc: 1.22
+    mid_size_product: 1.15
+    early_seed: 1.08
+  location_col_multipliers:
+    Mumbai: 1.10
+    Bengaluru: 1.08
+    "Delhi NCR": 1.05
+    Gurugram: 1.05
+    Hyderabad: 1.02
+    Pune: 1.00
+    Chennai: 1.00
+    "Remote (India)": 0.98
+  seniority_multipliers:
+    "Mid-Level (SDE-2)": 0.94
+    "Senior (SDE-3)": 1.00
+    "Staff / Lead": 1.18
+    "Principal": 1.32
+
+portals:
+  browser_profile_dir: "./sessions/chromium_profile"
+  headless_on_crawl: true
+  naukri_profile_refresh_cron: "0 9,14 * * 1-6"
+  sessions:
+    naukri:
+      login_url: "https://www.naukri.com/nlogin/login"
+      profile_url: "https://www.naukri.com/mnjuser/profile"
+      storage_state: "./sessions/naukri_auth.json"
+    linkedin:
+      login_url: "https://www.linkedin.com/login"
+      storage_state: "./sessions/linkedin_auth.json"
+    indeed:
+      login_url: "https://secure.indeed.com/auth"
+      storage_state: "./sessions/indeed_auth.json"
+    cutshort:
+      login_url: "https://cutshort.io/login"
+      storage_state: "./sessions/cutshort_auth.json"
+
+voice_and_network:
+  bind_host: "0.0.0.0"
+  bind_port: 8000
+  tailscale_allowed_cidr: "100.64.0.0/10"
+  gemini_live_model: "gemini-3.8-live"
+  gemini_voice_name: "Zephyr"
+  input_sample_rate_hz: 16000
+  output_sample_rate_hz: 24000
+  sqlite_checkpoint_path: "./data/apexhunter_checkpoints.sqlite"
+  chromadb_persist_dir: "./data/chromadb"
+
+email_reporting:
+  provider: "gmail_api"            # gmail_api | smtp
+  sender_email: "chikhlenilesh@gmail.com"
+  daily_report_recipient: "chikhlenilesh@gmail.com"
+  daily_report_time_ist: "20:30"
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  template_path: "./templates/daily_report.html"

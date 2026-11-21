@@ -6,3 +6,15 @@ coverage/
 *.log
 .env*
 !.env.example
+!native-agent/backend/.env.example
+
+# Native Agent local state & secrets (never commit)
+native-agent/backend/.venv/
+native-agent/backend/__pycache__/
+native-agent/backend/sessions/
+native-agent/backend/data/
+native-agent/backend/proofs/
+native-agent/mobile/.expo/
+native-agent/mobile/android/
+native-agent/mobile/ios/
+
