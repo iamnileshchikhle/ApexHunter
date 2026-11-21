@@ -7,13 +7,15 @@ import base64
 import json
 import os
 import sqlite3
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
@@ -22,7 +24,27 @@ from ctc_calculator import DynamicCTCCalculator
 
 load_dotenv()
 
-app = FastAPI(title="ApexHunter Voice & Agent Bridge")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Silence benign Windows ProactorEventLoop WinError 10054 logs when mobile browsers close idle sockets
+    loop = asyncio.get_running_loop()
+    default_handler = loop.get_exception_handler()
+
+    def _quiet_win10054(ev_loop: asyncio.AbstractEventLoop, context: dict[str, Any]) -> None:
+        exc = context.get("exception")
+        if isinstance(exc, ConnectionResetError) and getattr(exc, "winerror", None) == 10054:
+            return
+        if default_handler:
+            default_handler(ev_loop, context)
+        else:
+            ev_loop.default_exception_handler(context)
+
+    loop.set_exception_handler(_quiet_win10054)
+    yield
+
+
+app = FastAPI(title="ApexHunter Voice & Agent Bridge", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -96,6 +118,61 @@ class ApprovePayload(BaseModel):
 
 class PushTokenPayload(BaseModel):
     expo_push_token: str
+
+
+@app.get("/", response_class=HTMLResponse)
+async def root_status() -> str:
+    gemini_ok = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+    sessions_dir = Path("./sessions")
+    portals = ["naukri", "linkedin", "indeed", "cutshort"]
+    portal_rows = "".join(
+        f"<tr><td style='padding:8px 0;color:#E2E8F0;text-transform:capitalize;'>{p}</td>"
+        f"<td style='padding:8px 0;text-align:right;font-family:monospace;color:"
+        f"{'#00F068' if (sessions_dir / f'{p}_auth.json').exists() else '#94A3B8'};'>"
+        f"{'Session Saved' if (sessions_dir / f'{p}_auth.json').exists() else 'Not Connected'}</td></tr>"
+        for p in portals
+    )
+    with sqlite3.connect(DB_PATH) as conn:
+        queued_count = conn.execute(
+            "SELECT COUNT(*) FROM queued_jobs WHERE status = 'queued'"
+        ).fetchone()[0]
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexHunter Backend</title></head>
+<body style="margin:0;padding:24px;background:#080B10;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <div style="max-width:520px;margin:24px auto;background:#0F141D;border:1px solid #1E293B;border-radius:16px;padding:24px;">
+    <div style="font-size:20px;font-weight:800;letter-spacing:0.05em;">
+      APEX<span style="color:#00F068;">HUNTER</span>
+    </div>
+    <div style="font-size:11px;color:#7FEAB0;letter-spacing:0.15em;margin-top:4px;">PRIVATE VOICE &amp; PLAYWRIGHT BACKEND</div>
+    <div style="margin-top:20px;padding:14px;background:#080B10;border:1px solid #1E293B;border-radius:12px;font-size:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="color:#94A3B8;">Bridge Status</span>
+        <span style="color:#00F068;font-weight:700;">Online</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="color:#94A3B8;">Gemini API Key</span>
+        <span style="color:{'#00F068' if gemini_ok else '#F87171'};font-weight:700;">{'Configured' if gemini_ok else 'Missing in .env'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span style="color:#94A3B8;">Queued Jobs</span>
+        <span style="color:#22D3EE;font-weight:700;">{queued_count}</span>
+      </div>
+    </div>
+    <div style="margin-top:18px;font-size:11px;color:#94A3B8;letter-spacing:0.12em;text-transform:uppercase;">Portal Sessions</div>
+    <table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px;">{portal_rows}</table>
+    <div style="margin-top:20px;display:flex;gap:12px;font-size:13px;">
+      <a href="/api/health" style="color:#00F068;text-decoration:none;font-weight:600;">/api/health</a>
+      <a href="/docs" style="color:#22D3EE;text-decoration:none;font-weight:600;">/docs (API)</a>
+    </div>
+  </div>
+</body></html>"""
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon() -> Response:
+    return Response(status_code=204)
 
 
 @app.get("/api/health")
